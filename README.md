@@ -340,6 +340,16 @@ These tests cover startup. They do not run Blender, call OpenAI or publish scene
 
 </details>
 
+### Compare two finishes in Blender
+
+Place two models side by side in separate top-level collections in a saved studio scene. Turn them about 30° in opposite directions, frame both with the active camera and light them together. From the repository root, replace the example names with your own.
+
+```sh
+blender -b local/experiments/studio.blend --python-exit-code 1 --python cli/render_pair.py -- "Left" "Right" local/renders/comparison.png
+```
+
+The [comparison script](cli/render_pair.py) keeps your camera, lighting and resolution, hides unrelated meshes and renders a new PNG with 40 Cycles samples and denoising. Add `--clean "Paint"` to preview a named material using its viewport color and a satin finish without texture layers. Omit that option to preserve intentional wear. The command leaves the saved scene unchanged.
+
 ### Credits and permissions
 
 The [miniature Jetpack](assets/models/third-party/jetpack/Jetpack.STL) comes from [Jetpack & Helmet](https://www.thingiverse.com/thing:4391841) by **Richard Harrison (Animal_Designs)**. It is shared unchanged under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Credit the creator, use it only for noncommercial purposes and keep adaptations in your personal workspace.
