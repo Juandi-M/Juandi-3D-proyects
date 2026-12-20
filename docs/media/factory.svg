@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="title desc">
   <title id="title">3D Rendering Factory</title>
-  <desc id="desc">Taller de Juan Projects. Tres piezas hexagonales en vista isométrica representan el proceso de modelar, dar acabado y compartir.</desc>
+  <desc id="desc">Three stacked hexagonal parts illustrate the stages of a 3D project.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2=".4">
       <stop stop-color="#101626"/><stop offset="1" stop-color="#122c3a"/>
@@ -34,11 +34,11 @@
       <text x="104" y="69" font-size="18" font-weight="bold" letter-spacing="4">JUAN PROJECTS</text>
     </g>
     <text x="52" y="154" fill="#f6faff" font-weight="bold" font-size="62" letter-spacing="-2">3D Rendering Factory</text>
-    <text x="56" y="205" fill="#c1d2e8" font-size="26">Del modelo a la imagen o a la pieza impresa.</text>
+    <text x="56" y="205" fill="#c1d2e8" font-size="26">From a 3D model to a render or a printed part.</text>
     <g font-size="16" font-weight="bold" letter-spacing="2.4" fill="#8bf5d4">
-      <text x="56" y="270">MODELAR</text><text x="216" y="270">RENDERIZAR</text><text x="414" y="270">IMPRIMIR</text>
+      <text x="56" y="270">MODEL</text><text x="204" y="270">RENDER</text><text x="365" y="270">PRINT</text>
     </g>
-    <path d="M177 264H196 M373 264H392" stroke="#ffac74" stroke-width="3"/>
+    <path d="M151 264H175 M310 264H334" stroke="#ffac74" stroke-width="3"/>
   </g>
   <g transform="translate(934 0)" stroke-linejoin="round">
     <path d="M-142 84V235 M142 84V235 M-71 135V286 M71 135V286" stroke="#b3dfed" stroke-dasharray="3 5" opacity=".64"/>

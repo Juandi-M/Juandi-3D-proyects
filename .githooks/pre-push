@@ -1,2 +1,2 @@
 #!/bin/sh
-echo '⚠️  REPOSITORIO PÚBLICO. Cualquiera podrá descargar los archivos y el historial que subas.' >&2
+echo '⚠️  PUBLIC REPOSITORY. Anyone can download the files and history you push.' >&2

@@ -14,9 +14,9 @@ class StartupTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name) / "Taller 3D"
+        self.root = Path(temp.name) / "3D Workshop"
         self.script = self.root / "cli/start.py"
-        self.source = self.root / "modelos/jetpack/Jetpack.STL"
+        self.source = self.root / "assets/models/third-party/jetpack/Jetpack.STL"
         self.copy = self.root / "local/experiments/Jetpack.STL"
         for path in (self.script, self.source):
             path.parent.mkdir(parents=True)

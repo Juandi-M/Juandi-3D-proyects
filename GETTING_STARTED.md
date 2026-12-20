@@ -1,126 +1,126 @@
-[← Volver al taller](README.md)　 ·　 [Descargar el ZIP](https://github.com/Juandi-M/Juandi-3D-proyects/archive/refs/heads/main.zip)　 ·　 [Ficha del Jetpack](modelos/jetpack/README.md)
+[← Workshop overview](README.md)　 ·　 [Download ZIP](https://github.com/Juandi-M/Juandi-3D-proyects/archive/refs/heads/main.zip)　 ·　 [Jetpack details](assets/models/third-party/jetpack/README.md)
 
-# Getting Started · Tu primera pieza
+# Getting Started · Your first model
 
 > [!WARNING]
-> **Este repositorio es público.** Trabajá sobre una copia. Guardá las pruebas en `local/` y las credenciales fuera del taller. Los archivos publicados pueden seguir en el historial aunque después los borrés.
+> **This repository is public.** Work on a copy. Keep experiments in `local/` and credentials outside the workshop. Published files can remain in the history even after deletion.
 
-## 1 · Elegí tu punto de partida
+## 1 · Choose a starting point
 
-| Quiero… | Necesito… | Empiezo por… |
+| I want to… | What I need | Where to start |
 | --- | --- | --- |
-| Ver el Jetpack | Un visor 3D o laminador | [Descargar solo el STL](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/modelos/jetpack/Jetpack.STL) |
-| Editar una copia | Blender y el archivo de trabajo | [Preparar mi carpeta](#inicio) |
-| Aportar un diseño propio | Una copia del repositorio y permiso para compartir los recursos | [Trabajar en equipo](#equipo) |
+| View the Jetpack | A 3D viewer or slicer | [Download just the STL](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/third-party/jetpack/Jetpack.STL) |
+| Edit a copy | Blender and a working file | [Prepare my folder](#setup) |
+| Contribute a design | My own checkout and permission to share the assets | [Work with others](#team) |
 
-Podés arrancar sin cuenta de GitHub, sin clave de OpenAI y sin configurar Blender MCP. Si solo descargaste el STL, duplicalo antes de experimentar y pasá al [paso 3](#abrir).
+You can begin without a GitHub account, OpenAI key or Blender MCP connection. If you downloaded only the STL, duplicate it before experimenting and [skip to step 3](#open).
 
-<a id="inicio"></a>
+<a id="setup"></a>
 
-## 2 · Prepará tu carpeta
+## 2 · Prepare your folder
 
-[Descargá el ZIP](https://github.com/Juandi-M/Juandi-3D-proyects/archive/refs/heads/main.zip) y **extraelo** en una carpeta personal donde puedas guardar archivos. Si ya tenés un clon propio, usá esa carpeta. Buscá el nivel donde están `README.md`, `cli/` y `modelos/`.
+[Download the workshop ZIP](https://github.com/Juandi-M/Juandi-3D-proyects/archive/refs/heads/main.zip) and **extract it** to a personal folder where you can save files. If you already have your own clone, use that folder. Find the level containing `README.md`, `cli/` and `assets/`.
 
-### Sin terminal
+### Without a terminal
 
-1. Creá una carpeta llamada `local` junto a `README.md` y dentro de ella otra llamada `experiments`.
-2. Copiá `modelos/jetpack/Jetpack.STL` a `local/experiments/`. Dejá el original en su sitio.
-3. Si ya tenías una copia editada, conservala y poné otro nombre a la copia nueva.
+1. Create a folder named `local` next to `README.md`. Inside it, create `experiments`.
+2. Copy [`Jetpack.STL`](assets/models/third-party/jetpack/Jetpack.STL) from `assets/models/third-party/jetpack/` into `local/experiments/`. Leave the original in place.
+3. If you already have an edited copy, keep it and give your new copy a different name.
 
-### Con Python 3
+### With Python 3
 
-Si preferís preparar todas las carpetas de una vez, abrí una terminal en la raíz del taller. Elegí **un solo comando** según tu equipo.
+To prepare all five folders in one step, open a terminal in the workshop root. Run **one command** for your system.
 
-| Equipo | Comando |
+| System | Command |
 | --- | --- |
 | Windows · PowerShell | `py -3 cli/start.py` |
 | macOS · Terminal | `python3 cli/start.py` |
 | Linux · Terminal | `python3 cli/start.py` |
 
-Si Windows usa `python` en lugar de `py`, comprobá que `python --version` muestre Python 3 y ejecutá `python cli/start.py`. Si no tenés Python, podés seguir la ruta manual.
+If Windows uses `python` instead of `py`, check that `python --version` shows Python 3 and run `python cli/start.py`. If Python is unavailable, use the manual steps above.
 
-El [arranque](cli/start.py) verifica el original, crea cinco carpetas dentro de `local/` y copia el Jetpack si todavía no existe. Podés repetirlo sin perder ediciones. No instala paquetes ni envía archivos a servicios externos.
+The [startup script](cli/start.py) verifies the original file, creates five folders under `local/` and copies the Jetpack only if the destination is empty. You can run it again without losing edits. It works offline and installs nothing.
 
 ```text
 local/
 ├── experiments/
-│   └── Jetpack.STL      ← Abrí esta copia
-├── private-models/        Modelos de uso personal
-├── cache/                 Datos que se pueden regenerar
-├── temp/                  Archivos de paso
-└── renders/               Pruebas de imagen
+│   └── Jetpack.STL      ← Open this copy
+├── private-models/        Personal models
+├── cache/                 Data you can regenerate
+├── temp/                  Intermediate files
+└── renders/               Test images
 ```
 
-<a id="abrir"></a>
+<a id="open"></a>
 
-## 3 · Abrí y revisá el Jetpack
+## 3 · Open and inspect the Jetpack
 
-1. En [Blender](https://www.blender.org/download/), abrí una escena vacía o eliminá el cubo inicial de una escena nueva.
-2. Elegí **Archivo → Importar → STL** y seleccioná `local/experiments/Jetpack.STL`. Usá **Encuadrar selección** si no ves la pieza.
-3. Revisá las dimensiones. El archivo original mide aproximadamente **15,24 × 18,80 × 15,34 unidades**. Un STL no indica si son milímetros o pulgadas. Confirmá el tamaño físico deseado en el laminador.
-4. Guardá la escena como `local/experiments/jetpack-prueba.blend`. Cerrala y volvé a abrirla para comprobar que podés retomar el trabajo.
+1. In [Blender](https://www.blender.org/download/), start with an empty scene or remove the default cube from a new scene.
+2. Choose **File → Import → STL** and select `local/experiments/Jetpack.STL`. Use **Frame Selected** if the part is out of view.
+3. Check the dimensions. The original spans roughly **15.24 × 18.80 × 15.34 units**. An STL leaves the units unspecified. Confirm the intended physical size in your slicer before printing.
+4. Save the scene as `local/experiments/jetpack-test.blend`. Close it and open it again to check that you can pick up where you left off.
 
-**Ya terminaste el arranque** cuando podés abrir tu escena y el [original](modelos/jetpack/Jetpack.STL) sigue intacto.
+**You’re ready** when you can reopen your scene and the [original file](assets/models/third-party/jetpack/Jetpack.STL) remains unchanged.
 
 > [!IMPORTANT]
-> El Jetpack de Richard Harrison (Animal_Designs) se distribuye bajo [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Podés experimentar con él en privado para fines no comerciales. No publiques adaptaciones bajo esta licencia. Para ensayar una entrega pública, usá una pieza propia.
+> Richard Harrison (Animal_Designs) released the Jetpack under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). You can experiment privately for noncommercial purposes. The license does not allow you to distribute adaptations. Use your own design to practice a public handoff.
 
-<a id="equipo"></a>
+<a id="team"></a>
 
-## 4 · Trabajá en equipo
+## 4 · Work with others
 
-### Una persona, una copia
+### One person, one copy
 
-Cada integrante trabaja en una carpeta propia, incluso si comparte computadora. Usá cuentas del sistema separadas si necesitás privacidad. El taller no gestiona usuarios ni sincroniza escenas en vivo. Si dos personas van a editar el mismo `.blend`, acuerden quién trabaja en él o separen las piezas en escenas distintas.
+Each contributor gets their own folder, even on a shared computer. Use separate operating system accounts if you need privacy. The workshop has no account system or live scene synchronization. If two people plan to edit the same `.blend` file, agree on who edits it first or split the parts into separate scenes.
 
-**Para pasar un diseño a otro equipo**, agrupá lo que necesita la otra persona. Este ejemplo usa una lámpara propia.
+**To move a design to another computer**, collect everything the recipient needs. Here’s an example for an original desk lamp.
 
 ```text
-lampara/
-├── README.md             Autor, permisos, medidas y versión de Blender
+lamp/
+├── README.md             Creator, permissions, size and Blender version
 ├── blender/
-│   └── lampara.blend     Escena editable
+│   └── lamp.blend        Editable scene
 ├── textures/
-│   └── aluminio.png      Imagen que usa la escena
+│   └── aluminum.png      Image used by the scene
 └── exports/
-    └── lampara.glb       Vista portable del producto
+    └── lamp.glb          Portable preview
 ```
 
-En Blender, guardá primero la escena y convertí las rutas de los recursos a relativas desde **Archivo → Datos externos**. Para el ejemplo, la ruta de la textura desde la escena sería `//../textures/aluminio.png`. Verificá la entrega en otra carpeta sin acceso a los originales. Usá los mismos nombres, incluidas mayúsculas y minúsculas, en todos los equipos.
+Save the scene first. In Blender, choose **File → External Data → Make All Paths Relative**. The texture in this example would be `//../textures/aluminum.png` relative to the scene. Test the delivery from another location with the original files unavailable. Match file names exactly, including capitalization, across computers.
 
-### Qué se comparte y qué queda en tu equipo
+### What to share and what stays local
 
-| Compartí después de revisar | Dejá fuera de la entrega |
+| Share after review | Leave out of the delivery |
 | --- | --- |
-| Modelo propio, autoría, licencia y escala | Adaptaciones sin permiso y referencias privadas |
-| Texturas autorizadas y rutas relativas | Carpetas personales, ubicaciones de red y datos de clientes |
-| Escena limpia, exportaciones e imágenes finales | Copias automáticas, pruebas, cachés y archivos temporales |
-| Instrucciones reproducibles | Claves, mensajes, ajustes de tu editor y configuración personal de MCP |
+| Original models, credits, license and scale | Adaptations without permission or private references |
+| Cleared textures and relative paths | Personal folders, network locations and client data |
+| Clean scenes, exports and final images | Autosaves, experiments, caches and temporary files |
+| Instructions someone else can follow | Keys, emails, editor preferences and personal MCP settings |
 
-**Qué se ignora automáticamente.** En un clon, las reglas excluyen `local/` de la raíz, `.env` y sus variantes, `.mcp.json`, respaldos numerados de Blender, archivos de correo `.eml` y `.mbox`, entornos `.venv/` y ajustes locales de los editores indicados en [la lista completa](.gitignore).
+**Automatically ignored in a clone.** The [exclusion list](.gitignore) covers the root `local/` folder, `.env` and its variants, `.mcp.json`, numbered Blender backups, `.eml` and `.mbox` mail files, `.venv/` and selected editor settings.
 
-**Qué depende de vos.** Un `.blend`, un STL o una imagen fuera de `local/` se pueden publicar. [Las exclusiones no ocultan archivos ya registrados](https://docs.github.com/en/get-started/git-basics/ignoring-files). Tampoco protegen una carpeta sincronizada con la nube o un ZIP que armes a mano. Si enviás un ZIP, preparalo solo con los archivos de la entrega.
+**Still your responsibility.** A scene, STL or image outside `local/` can be published. [Ignore rules do not hide already tracked files](https://docs.github.com/en/get-started/git-basics/ignoring-files). They also do not protect cloud-synced folders or ZIPs you create manually. When sending a ZIP, select only the files intended for delivery.
 
-### Antes de compartir
+### Before sharing
 
-- [ ] Confirmé quién creó cada pieza, textura, fuente y referencia, y qué permite su licencia.
-- [ ] Verifiqué medidas, orientación y apariencia. Probé el archivo exportado fuera de la carpeta de trabajo.
-- [ ] Revisé objetos ocultos, imágenes empaquetadas, metadatos y rutas personales dentro de la escena.
-- [ ] Revisé los scripts de archivos externos antes de permitir su ejecución en Blender.
-- [ ] Dejé las claves fuera del proyecto. Antes de conectar un servicio externo, revisé qué datos se enviarían y qué costo podría tener.
-- [ ] Revisé la lista exacta de archivos que quedarán públicos.
+- [ ] I checked the creator and terms for each model, texture, font and reference.
+- [ ] I verified dimensions, orientation and appearance outside the working folder.
+- [ ] I inspected hidden objects, packed images, metadata and personal paths in the scene.
+- [ ] I reviewed scripts in third-party scenes before allowing them to run in Blender.
+- [ ] I kept credentials out of the project and checked what any external service would receive and cost.
+- [ ] I reviewed the exact files that will become public.
 
 <details>
-<summary><strong>Para colaborar desde un clon y activar los avisos de publicación</strong></summary>
+<summary><strong>Contribute from a clone and enable publication warnings</strong></summary>
 
-Si vas a proponer cambios, usá tu propio fork o un clon donde tengas acceso de escritura. Trabajá en una rama y abrí una solicitud de cambios para que otra persona pueda revisar la entrega. El ZIP sirve para explorar el taller, pero no incluye el historial.
+Use a fork or a clone with write access to propose changes. Work on a branch and open a pull request so another person can review the handoff. A downloaded ZIP works for exploring the workshop but omits version history.
 
 ```sh
 git clone https://github.com/Juandi-M/Juandi-3D-proyects.git
 cd Juandi-3D-proyects
 ```
 
-Si trabajás desde un fork, sustituí la URL por la de tu copia. Revisá los [dos scripts de aviso](.githooks/) y activalos en cada clon si querés que Git te recuerde que la publicación es pública.
+For a fork, replace the URL with your own. Review the [two warning scripts](.githooks/) and enable them in each clone for reminders before committing and pushing.
 
 ```sh
 git config --local core.hooksPath .githooks
@@ -129,20 +129,20 @@ git status --short
 git diff --cached --name-status
 ```
 
-Los avisos son informativos. No bloquean la publicación ni inspeccionan escenas. Si la copia de trabajo aparece entre los archivos por publicar, detenete y comprobá que esté bajo `local/` en la raíz.
+The warnings are informational. They cannot block publication or inspect scenes. If your working copy appears among files to publish, stop and check that it lives inside `local/` at the workshop root.
 
-[GitHub Actions](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml) prueba el arranque en tres sistemas. La revisión visual y los permisos de uso de cada recurso siguen a cargo de quien lo aporta.
+[GitHub Actions](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml) tests startup on three systems. Contributors still need to inspect their work and verify permission to share it.
 
 </details>
 
-### Si algo falla
+### Quick fixes
 
-| Lo que ves | Qué hacer |
+| What you see | What to try |
 | --- | --- |
-| No se encuentra `cli/start.py` | Extraé el ZIP y abrí la terminal donde está `README.md`. |
-| El original cambió | Conservá tus ediciones aparte y recuperá el STL desde una copia limpia. |
-| El programa conserva una copia anterior | Renombrá esa copia si querés empezar otra desde el original. |
-| La pieza se ve enorme o diminuta | Encuadrá la selección y comprobá las unidades antes de cambiar la escala. |
-| Una superficie aparece rosa | Revisá las imágenes externas, sus nombres y sus rutas relativas. |
+| `cli/start.py` cannot be found | Extract the ZIP and open a terminal in the folder containing `README.md`. |
+| The original file has changed | Save your edits separately and recover the original from a fresh download. |
+| Setup keeps an older copy | Rename your existing copy to start a fresh one. |
+| The part looks huge or tiny | Frame the selection and check units before scaling. |
+| A surface turns pink | Check for missing images, mismatched file names and broken relative paths. |
 
-[Volver al mapa del taller ↑](README.md#arbol)
+[Back to the workshop map ↑](README.md#tree)

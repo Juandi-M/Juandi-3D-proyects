@@ -1,116 +1,113 @@
-![Juan Projects · 3D Rendering Factory. Del modelo a la imagen o a la pieza impresa.](docs/media/factory.svg)
+![Juan Projects · 3D Rendering Factory. From a 3D model to a render or a printed part.](docs/media/factory.svg)
 
-# Juan Projects · Taller 3D
+# Juan Projects · 3D Workshop
 
-**[Empezar →](GETTING_STARTED.md)　 ·　 [Descargar el Jetpack ↓](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/modelos/jetpack/Jetpack.STL)　 ·　 [Ver el árbol completo](#arbol)　 ·　 [Ver las pruebas](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml)**
+**[Get started →](GETTING_STARTED.md)　 ·　 [Download Jetpack ↓](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/third-party/jetpack/Jetpack.STL)　 ·　 [Full project tree](#tree)　 ·　 [Startup checks](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml)**
 
 > [!WARNING]
-> **Este repositorio es público.** Cualquiera puede descargar los archivos publicados y consultar el historial. Guardá tus pruebas en `local/` y las claves fuera del proyecto.
+> **This repository is public.** Anyone can download published files and browse the history. Keep experiments in `local/` and credentials outside the workshop.
 
-## 01 · La idea
+## 01 · The idea
 
-Imaginá que diseñás una lámpara. Querés ver cómo queda en aluminio, imprimir una prueba y pasarle la escena a alguien que usa otra computadora. **El diseño es uno solo. Lo que cambia es cómo lo vas a usar.**
+Imagine designing a desk lamp. You want to see it in brushed aluminum, print a test piece, and send the scene to a friend on a different computer. **One design gives you three ways to share your work.**
 
-| Para… | Preparás… | Y obtenés… |
+| Your goal | What you need | What you get |
 | --- | --- | --- |
-| 🎨 Ver el acabado | Un material, luces y una cámara | Una imagen del producto |
-| 🧊 Compartir el modelo | La pieza con sus texturas | Un archivo GLB para explorar en 3D |
-| 🖨️ Imprimir una prueba | La geometría a escala | Un STL o 3MF para el laminador |
+| 🎨 See the finish | A material, lighting and a camera | A product image |
+| 🧊 Share an interactive model | The shape and its textures | A GLB file to explore in 3D |
+| 🖨️ Print a test piece | A model at the right scale | An STL or 3MF for a slicer |
 
-La idea del taller es poder reutilizar el aluminio, las luces o la cámara en el próximo diseño. Cada proyecto conserva su propia escena y sus entregas.
+The workshop gives each design a home for its editable scene and finished files. A shared library will let you use the same aluminum finish, lights or camera setup on your next project.
 
-**Disponible hoy** · El [Jetpack original](modelos/jetpack/README.md), una copia de trabajo por persona y pruebas de arranque en tres sistemas.
+**Ready today** · The [original Jetpack](assets/models/third-party/jetpack/README.md), a personal working copy and startup checks on Windows, macOS and Linux.
 
-**En el plan** · Biblioteca de acabados, escenas de estudio, Blender MCP, asistentes de OpenAI y renderizado por lotes. Por ahora el trabajo de diseño se hace a mano en Blender.
+**Planned** · Reusable materials, studio scenes, Blender MCP, OpenAI helpers and batch rendering. For now, you can edit and render manually in Blender.
 
-## 02 · Arranque rápido
+## 02 · Get a head start
 
-### Elegí hasta dónde querés llegar
+### Pick your starting point
 
-- **Solo quiero ver la pieza.** [Descargá el STL](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/modelos/jetpack/Jetpack.STL) y abrilo en tu visor 3D o laminador. Listo.
-- **Quiero experimentar.** [Descargá el taller en ZIP](https://github.com/Juandi-M/Juandi-3D-proyects/archive/refs/heads/main.zip), extraelo y abrí una terminal en la carpeta que contiene este README. Con Python 3 alcanza para preparar tu copia.
-- **Quiero colaborar.** Seguí la [guía para trabajar en equipo](GETTING_STARTED.md#equipo). Incluye qué compartir, qué dejar fuera y cómo revisar una entrega.
+- **Just looking?** [Download the STL](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/third-party/jetpack/Jetpack.STL) and open it in a 3D viewer or slicer.
+- **Ready to experiment?** [Download the workshop ZIP](https://github.com/Juandi-M/Juandi-3D-proyects/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing this README. Run the command below for your computer, or [set up by hand](GETTING_STARTED.md#setup).
+- **Working with someone?** Start with the [team guide](GETTING_STARTED.md#team) to see what travels with a project and what stays on your computer.
 
-| macOS y Linux | Windows |
+| macOS & Linux | Windows |
 | --- | --- |
 | `python3 cli/start.py` | `py -3 cli/start.py` |
 
-**Tu primera pieza queda en `local/experiments/Jetpack.STL`.** En Blender, elegí **Archivo → Importar → STL**. Si volvés a ejecutar el arranque, tu copia se conserva. El comando funciona sin conexión, sin instalar paquetes y sin cuentas de OpenAI o Blender MCP.
+**Open `local/experiments/Jetpack.STL`** in Blender using **File → Import → STL**. Running the command again preserves your edits. Setup works offline with Python 3 and requires no extra packages, accounts or API keys.
 
-### Qué hace que el taller sea portable
+### What makes it portable?
 
-- **Una copia por persona.** Cada quien elige dónde guardar el taller. Las pruebas de una persona quedan en su propia carpeta.
-- **Rutas relativas.** Una escena busca sus texturas dentro del proyecto. Otra persona puede mover la carpeta completa a su equipo.
-- **Recursos juntos.** Si compartís un OBJ, incluí su MTL y sus imágenes. Si querés entregar un solo archivo con el acabado, exportá un GLB y comprobalo en otro visor.
+- **One copy per person.** Choose any folder on your computer. Everyone works on their own copy.
+- **Relative paths.** Scenes look for textures inside the project, so the whole folder can move between computers.
+- **Complete deliveries.** Keep an OBJ with its MTL and texture images. For a single file with the finish included, export a GLB and check it in another viewer.
 
 > [!TIP]
-> **Probá la portabilidad antes de entregar.** Copiá la carpeta del proyecto a otra ubicación, cerrá Blender y abrí la copia con la carpeta original temporalmente fuera de alcance. Si falta una textura, todavía hay una dependencia externa.
+> **Try the handoff yourself.** Copy the project to a second location. Close Blender and open the copy with the original folder temporarily unavailable. A missing texture tells you which file still needs to travel with the scene.
 
-## 03 · Cómo leer el árbol
+## 03 · Find your way around
 
-### Buscá lo que querés hacer
+### The map at a glance
 
-| Si estás buscando… | Andá a… | Qué vas a encontrar |
+| I want to… | Look in… | What belongs there |
 | --- | --- | --- |
-| 📦 La pieza de ejemplo | [`modelos/jetpack/`](modelos/jetpack/) | El STL original y su ficha |
-| ✏️ Un lugar para probar | `local/` | Tu copia, borradores y renders de prueba |
-| 🧱 Algo para reutilizar | `assets/` | Modelos, materiales, texturas y entornos |
-| 🛠️ Un diseño en curso | `projects/` | La escena editable y sus exportaciones |
-| 💡 Una forma de empezar | `templates/` y `presets/` | Escenas base y ajustes de cámara o luz |
-| ⚙️ Automatizar una tarea | `helpers/`, `integrations/` y `pipelines/` | Herramientas, conexiones y secuencias de pasos |
-| 🖼️ Trabajos terminados | `gallery/` | Imágenes y animaciones elegidas para publicar |
+| 📦 Open the sample | [`assets/models/third-party/jetpack/`](assets/models/third-party/jetpack/) | The original STL and credits |
+| ✏️ Experiment | `local/` | Your personal copy, drafts and test renders |
+| 🧱 Reuse a resource | `assets/` | Models, materials, textures and environments |
+| 🛠️ Work on a design | `projects/` | Editable scenes and exports |
+| 💡 Start from a saved setup | `templates/` and `presets/` | Starter scenes, lighting and cameras |
+| ⚙️ Automate a task | `helpers/`, `integrations/` and `pipelines/` | Tools, connections and repeatable steps |
+| 🖼️ Browse finished work | `gallery/` | Selected images and animations |
 
-<a id="arbol"></a>
+<a id="tree"></a>
 
-### Árbol completo del taller
+### Full project tree
 
-Este es el **plano de crecimiento**. Las líneas con **✓** existen hoy y **○** indica carpetas que crea el arranque en tu equipo. El resto son ejemplos y destinos previstos. Crearemos cada carpeta cuando tenga contenido.
+**✓ Available now**　·　 **○ Created on your computer**　·　 **Unmarked = planned**
+
+This is the workshop blueprint. Planned folders appear as we add content. You can start with just the sample and your local copy.
 
 ```text
 Juandi-3D-proyects/
 │
-├── modelos/                         ✓ Catálogo actual
-│   └── jetpack/                     ✓ Ejemplo disponible
-│       ├── Jetpack.STL              ✓ Original sin cambios
-│       └── README.md                ✓ Autor, licencia y medidas
-│
-├── assets/                            Biblioteca compartida
-│   ├── models/
-│   │   ├── original/                  Diseños propios
-│   │   └── third-party/               Diseños de terceros
-│   │       └── jetpack/               Ubicación futura del ejemplo
-│   │           ├── Jetpack.STL
+├── assets/                          ✓ Shared library
+│   ├── models/                      ✓ 3D models
+│   │   ├── original/                  Our own designs
+│   │   └── third-party/             ✓ Other creators’ work
+│   │       └── jetpack/             ✓ Sample model
+│   │           ├── Jetpack.STL      ✓ Unchanged original
 │   │           ├── LICENSE
-│   │           └── README.md
-│   ├── materials/                     Acabados reutilizables
+│   │           └── README.md        ✓ Credits, terms and size
+│   ├── materials/                     Reusable finishes
 │   │   ├── metals/
 │   │   ├── plastics/
 │   │   ├── glass/
 │   │   ├── rubber/
 │   │   ├── fabrics/
 │   │   └── organic/
-│   ├── textures/                      Imágenes para superficies
-│   ├── hdri/                          Luz y reflejos del entorno
-│   ├── environments/                  Escenarios
-│   ├── decals/                        Etiquetas y detalles
-│   └── fonts/                         Tipografías
+│   ├── textures/                      Surface images
+│   ├── hdri/                          Environment lighting
+│   ├── environments/                  Sets and backgrounds
+│   ├── decals/                        Labels and details
+│   └── fonts/                         Typefaces
 │
-├── projects/                          Una carpeta por diseño
+├── projects/                          One folder per design
 │   └── example-project/
-│       ├── source/                    Originales
-│       ├── blender/                   Escenas editables
-│       ├── textures/                  Imágenes de esta pieza
+│       ├── source/                    Original files
+│       ├── blender/                   Editable scenes
+│       ├── textures/                  Images used by this design
 │       ├── exports/
-│       │   ├── stl/                   Geometría para imprimir
-│       │   ├── obj/                   OBJ, MTL e imágenes
-│       │   ├── glb/                   Modelo con acabado
-│       │   └── 3mf/                   Impresión con materiales
-│       ├── renders/                   Imágenes finales
-│       ├── references/                Referencias compartibles
-│       ├── project.yaml               Unidades y ajustes
-│       └── README.md                  Cómo abrirlo y usarlo
+│       │   ├── stl/                   Printable geometry
+│       │   ├── obj/                   OBJ, MTL and images
+│       │   ├── glb/                   Model with its finish
+│       │   └── 3mf/                   Prints with materials
+│       ├── renders/                   Finished images
+│       ├── references/                References cleared for sharing
+│       ├── project.yaml               Units and settings
+│       └── README.md                  How to open and use it
 │
-├── helpers/                           Herramientas pequeñas
+├── helpers/                           Small reusable tools
 │   ├── geometry/
 │   │   ├── importers/
 │   │   ├── exporters/
@@ -135,8 +132,8 @@ Juandi-3D-proyects/
 │   │   ├── cameras/
 │   │   ├── lighting/
 │   │   ├── composition/
-│   │   ├── turntable/                 Vista giratoria
-│   │   ├── batch/                     Varias escenas en serie
+│   │   ├── turntable/                 Rotating product views
+│   │   ├── batch/                     Multiple scenes in one run
 │   │   └── post-processing/
 │   └── printing/
 │       ├── validation/
@@ -144,12 +141,12 @@ Juandi-3D-proyects/
 │       ├── orientation/
 │       └── slicing/
 │
-├── integrations/                      Conexiones externas
+├── integrations/                      External connections
 │   ├── blender-mcp/
 │   ├── openai/
 │   └── slicers/
 │
-├── pipelines/                         Tareas de principio a fin
+├── pipelines/                         Repeatable workflows
 │   ├── import-model/
 │   ├── repair-model/
 │   ├── prepare-print/
@@ -158,166 +155,168 @@ Juandi-3D-proyects/
 │   ├── render-360/
 │   └── export-all/
 │
-├── presets/                           Ajustes reutilizables
+├── presets/                           Saved settings
 │   ├── cameras/
 │   ├── lighting/
 │   ├── rendering/
 │   ├── materials/
 │   └── printing/
 │
-├── templates/                         Puntos de partida
+├── templates/                         Starter scenes
 │   ├── new-project/
 │   ├── studio.blend
 │   ├── product.blend
 │   └── turntable.blend
 │
-├── gallery/                           Portafolio público
+├── gallery/                           Public portfolio
 │   ├── images/
 │   ├── animations/
 │   └── thumbnails/
 │
-├── cli/                             ✓ Comandos del taller
-│   └── start.py                     ✓ Prepara tu copia
-├── tests/                           ✓ Pruebas de arranque
-│   └── test_start.py                ✓ Comprueba la copia
-├── docs/                            ✓ Documentación visual
-│   ├── media/                       ✓ Portada del taller
+├── cli/                             ✓ Workshop commands
+│   └── start.py                     ✓ Prepare your working copy
+├── tests/                           ✓ Startup checks
+│   └── test_start.py                ✓ Test the first and next runs
+├── docs/                            ✓ Documentation
+│   ├── media/                       ✓ Workshop banner
+│   │   └── factory.svg              ✓ Cover illustration
 │   ├── architecture/
 │   ├── workflows/
 │   ├── standards/
 │   └── licensing/
 │
-├── local/                           ○ Solo en tu equipo
-│   ├── experiments/                 ○ Copia de trabajo
-│   ├── private-models/              ○ Modelos de uso personal
-│   ├── cache/                       ○ Datos reutilizables
-│   ├── temp/                        ○ Archivos temporales
-│   └── renders/                     ○ Imágenes de prueba
+├── local/                           ○ Your own workspace
+│   ├── experiments/                 ○ Working copies
+│   │   └── Jetpack.STL             ○ Open this one
+│   ├── private-models/              ○ Personal models
+│   ├── cache/                       ○ Reusable temporary data
+│   ├── temp/                        ○ Intermediate files
+│   └── renders/                     ○ Test images
 │
-├── .env.example                       Ejemplo sin claves
-├── pyproject.toml                     Herramientas de Python
-├── LICENSE                            Licencia del código
-├── LICENSE-ASSETS.md                  Licencias de los recursos
-├── AGENTS.md                        ✓ Reglas para asistentes
-├── GETTING_STARTED.md               ✓ Guía de inicio
-└── README.md                        ✓ Este mapa
+├── .env.example                       Settings without keys
+├── pyproject.toml                     Python project settings
+├── LICENSE                            Code license
+├── LICENSE-ASSETS.md                  Asset licensing guide
+├── AGENTS.md                        ✓ Instructions for assistants
+├── GETTING_STARTED.md               ✓ First steps
+└── README.md                        ✓ You are here
 ```
 
-## 04 · Del primer modelo a la entrega
+## 04 · From first model to finished work
 
-### Un ejemplo con la lámpara
+### A desk lamp in four steps
 
-1. **Prepará la pieza.** Conservá el archivo original, hacé una copia y anotá cuánto debería medir.
-2. **Dale un acabado.** Elegí aluminio cepillado, ubicá una luz lateral y probá el encuadre.
-3. **Elegí la salida.** Guardá una imagen para mostrarla, un GLB para explorarla o un 3MF para preparar la impresión.
-4. **Probá la entrega.** Abrila en otro lugar, comprobá escala y texturas, y agregá el crédito de cada recurso.
+1. **Prepare the part.** Save the original, make a working copy and note how tall the lamp should be.
+2. **Choose a finish.** Try brushed aluminum, add a side light and frame the lamp.
+3. **Choose a format.** Save an image for a presentation, a GLB for a viewer or a 3MF for your slicer.
+4. **Check the handoff.** Open the export elsewhere, check scale and textures, and include credits for each resource.
 
 <details>
-<summary><strong>🎨 ¿Dónde se guardan los colores y el relieve?</strong></summary>
+<summary><strong>🎨 Where do the colors and surface details live?</strong></summary>
 
-El material describe cómo responde una superficie a la luz. Las texturas son imágenes que indican dónde cambia el color, el brillo o el relieve. Un shader combina esa información para dibujar la superficie.
+A material describes how a surface responds to light. Texture images tell it where color, gloss or relief should change. A shader combines those details to draw the surface.
 
-#### Ejemplo de un acabado reutilizable
+#### A reusable finish
 
 ```text
 assets/materials/metals/brushed-aluminum/
-├── basecolor.png       Color de la superficie
-├── normal.png          Relieve aparente
-├── roughness.png       Difusión de los reflejos
-├── metallic.png        Zonas metálicas
-├── ao.png              Sombras de contacto
-├── displacement.png    Relieve geométrico
-├── material.blend      Material listo para Blender
-├── preview.png         Muestra del acabado
-├── material.yaml       Escala y ajustes
-└── LICENSE             Permisos de uso
+├── basecolor.png       Surface color
+├── normal.png          Apparent surface detail
+├── roughness.png       How sharp the reflections look
+├── metallic.png        Which areas behave like metal
+├── ao.png              Contact shading
+├── displacement.png    Physical surface relief
+├── material.blend      Blender material
+├── preview.png         Finish sample
+├── material.yaml       Scale and settings
+└── LICENSE             Terms of use
 ```
 
-Usá solo los mapas que necesite el acabado. En la biblioteca, guardá juntos los que forman un material. Reservá `assets/textures/` para imágenes reutilizables por separado.
+Use only the maps a finish needs. Keep a material’s maps together. Save standalone images that work across many designs in `assets/textures/`.
 
-| Archivo | Qué conviene saber |
+| Format | What travels with it |
 | --- | --- |
-| `.blend` | Conserva la escena editable. Revisá sus archivos externos. |
-| `.stl` | Lleva la forma. Confirmá unidades y escala en el laminador. |
-| `.obj` + `.mtl` | El OBJ describe la forma y el MTL define los materiales y referencia las imágenes. |
-| `.glb` / `.gltf` | GLB puede reunir geometría y texturas en un archivo. Un glTF puede depender de otros archivos. |
-| `.3mf` | Permite guardar unidades, colores y materiales para impresión. Revisá la compatibilidad del laminador. |
-| `.hdr` / `.exr` | Pueden aportar iluminación de entorno y reflejos. |
-| `.png` / `.jpg` | Imágenes para texturas y presentaciones. |
+| `.blend` | Editable scene. Check for linked files before sharing. |
+| `.stl` | Shape. Confirm physical size in your slicer. |
+| `.obj` + `.mtl` | OBJ stores geometry. MTL defines materials and points to texture images. |
+| `.glb` / `.gltf` | GLB can bundle geometry and images. A glTF may reference separate files. |
+| `.3mf` | Units, colors and materials for printing. Check your slicer’s support. |
+| `.hdr` / `.exr` | Images that can provide environment lighting and reflections. |
+| `.png` / `.jpg` | Texture maps and presentation images. |
 
-Más sobre [OBJ y MTL](https://loc.gov/preservation/digital/formats/fdd/fdd000507.shtml), [GLB en Blender](https://docs.blender.org/manual/en/4.4/addons/import_export/scene_gltf2.html) y [3MF para impresión](https://3mf.io/resources/faq/).
+Learn about [OBJ and MTL](https://loc.gov/preservation/digital/formats/fdd/fdd000507.shtml), [GLB in Blender](https://docs.blender.org/manual/en/4.4/addons/import_export/scene_gltf2.html) and [3MF for printing](https://3mf.io/resources/faq/).
 
 </details>
 
 <details>
-<summary><strong>⚙️ ¿Cómo funcionará la automatización?</strong></summary>
+<summary><strong>⚙️ How will automation work?</strong></summary>
 
-#### Un proceso, varias salidas
+#### One model, several outputs
 
 ```mermaid
 flowchart TD
-    A[Importar una copia] --> B[Revisar medidas y geometría]
-    B --> C[Preparar la escena en Blender]
-    D[Materiales, texturas y luces] --> C
-    E[Asistencia opcional de OpenAI y Blender MCP] --> C
-    C --> F[Renderizar]
-    C --> G[Exportar para un visor]
-    B --> H[Preparar la impresión]
-    F --> I[Imagen o animación]
-    G --> J[GLB u OBJ]
-    H --> K[STL o 3MF]
+    A[Import a copy] --> B[Check size and geometry]
+    B --> C[Set up the Blender scene]
+    D[Materials, textures and lights] --> C
+    E[Optional OpenAI and Blender MCP assistance] --> C
+    C --> F[Render]
+    C --> G[Export for a viewer]
+    B --> H[Prepare for printing]
+    F --> I[Image or animation]
+    G --> J[GLB or OBJ]
+    H --> K[STL or 3MF]
 ```
 
-Un **helper** resuelve un paso, como medir una pieza. Un **preset** guarda una elección, como la posición de cámara. Un **pipeline** junta pasos y ajustes para repetir el resultado con otro modelo.
+A **helper** performs one task, like measuring the lamp. A **preset** remembers a choice, like a camera angle. A **pipeline** combines steps and settings so you can repeat the same process with another model.
 
-#### Comandos que nos gustaría ofrecer
+#### Proposed commands
 
-Estos ejemplos describen el diseño futuro. Hoy el único comando de inicio es [`cli/start.py`](cli/start.py).
+These examples illustrate the plan. The only startup command available today is [`cli/start.py`](cli/start.py).
 
 ```text
-factory import lampara.stl
-factory analyze lampara
-factory repair lampara
-factory material lampara brushed-aluminum
-factory render lampara --preset studio
-factory render lampara --360
-factory export lampara --format glb
-factory print lampara --scale 2
+factory import lamp.stl
+factory analyze lamp
+factory repair lamp
+factory material lamp brushed-aluminum
+factory render lamp --preset studio
+factory render lamp --360
+factory export lamp --format glb
+factory print lamp --scale 2
 ```
 
-#### Herramientas que evaluaremos
+#### Tools under consideration
 
-| Para qué | Opciones previstas |
+| Job | Options |
 | --- | --- |
-| Organizar las herramientas | Python, uv y Typer |
-| Revisar y transformar geometría | Trimesh, NumPy y Open3D |
-| Controlar escenas | Blender, bpy y Blender MCP |
-| Asistir con imágenes y análisis | SDK de OpenAI |
-| Producir imágenes y animaciones | Cycles, EEVEE y FFmpeg |
+| Organize tools and commands | Python, uv and Typer |
+| Inspect and transform geometry | Trimesh, NumPy and Open3D |
+| Control scenes | Blender, bpy and Blender MCP |
+| Assist with images and analysis | OpenAI SDK |
+| Produce images and animation | Cycles, EEVEE and FFmpeg |
 
-El arranque usa solo la biblioteca estándar de Python. Las demás herramientas se evaluarán cuando haga falta cada función.
+Startup uses only the Python standard library. We’ll evaluate the other tools as each feature takes shape.
 
 </details>
 
 <details>
-<summary><strong>🧪 ¿Qué comprueba GitHub Actions?</strong></summary>
+<summary><strong>🧪 What does GitHub Actions check?</strong></summary>
 
-El [flujo de arranque](.github/workflows/checks.yml) prepara una copia limpia en Linux, Windows y macOS al recibir cambios en `main`, al abrir o actualizar una propuesta de cambios o al ejecutarlo manualmente.
+The [startup workflow](.github/workflows/checks.yml) prepares a fresh copy on Linux, Windows and macOS for pushes to `main`, pull requests and manual runs.
 
-- Comprueba la integridad del Jetpack y la creación de la copia.
-- Repite el arranque después de simular una edición y verifica que se conserva.
-- Revisa que el espacio personal y los archivos de configuración indicados queden fuera de la entrega.
+- Checks the original Jetpack and creates a working copy.
+- Simulates a local edit and runs setup again to check that it survives.
+- Checks that the personal workspace and selected settings stay out of the public files.
 
-Las pruebas se limitan al arranque. No abren Blender, llaman a OpenAI ni publican escenas. [Consultar las ejecuciones](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml).
+These tests cover startup. They do not run Blender, call OpenAI or publish scenes. [View the latest runs](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml).
 
 </details>
 
-### Créditos y permisos
+### Credits and permissions
 
-El [Jetpack en miniatura](modelos/jetpack/Jetpack.STL) es obra de **Richard Harrison (Animal_Designs)**, de la colección [Jetpack & Helmet](https://www.thingiverse.com/thing:4391841). Se comparte sin cambios bajo [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Conservá la atribución, usalo con fines no comerciales y mantené las adaptaciones en tu copia personal.
+The [miniature Jetpack](assets/models/third-party/jetpack/Jetpack.STL) comes from [Jetpack & Helmet](https://www.thingiverse.com/thing:4391841) by **Richard Harrison (Animal_Designs)**. It is shared unchanged under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Credit the creator, use it only for noncommercial purposes and keep adaptations in your personal workspace.
 
-Para las aportaciones propias se proponen [MIT](https://opensource.org/license/mit) para el código y [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) para los recursos creativos. **Son propuestas pendientes de adopción.** Cada recurso de terceros conserva su licencia.
+The proposed licenses for original contributions are [MIT](https://opensource.org/license/mit) for code and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for creative assets. **These proposals have not been adopted.** Third-party resources retain their own terms.
 
 ---
 
-**[Abrir la guía de inicio →](GETTING_STARTED.md)** · [Ficha del Jetpack](modelos/jetpack/README.md) · [Reglas para asistentes](AGENTS.md)
+**[Get started →](GETTING_STARTED.md)** · [Jetpack details](assets/models/third-party/jetpack/README.md) · [Agent instructions](AGENTS.md)

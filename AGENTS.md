@@ -1,10 +1,11 @@
-# Instrucciones para agentes
+# Instructions for contributors and agents
 
 > [!WARNING]
-> **Este repositorio es público.** Todo archivo, nombre, mensaje de commit y dato incluido en el historial que se suba a GitHub quedará expuesto a cualquiera.
+> **This repository is public.** Anyone can view published files, filenames, commit messages, and history.
 
-- Al iniciar una tarea y antes de hacer commit, push o publicar un recurso, avisá al usuario que el repositorio es público. Indicá qué archivos se van a compartir.
-- Conservá el aviso visible en el README, en este archivo y en los hooks de Git.
-- Revisá `git status --short`, los archivos preparados y los commits salientes. Agregá rutas explícitas. Excluí credenciales, correos, datos privados, configuraciones locales de MCP y rutas personales.
-- Con Blender o Blender MCP, conservá los originales. Guardá pruebas en `local/`. Inspeccioná objetos ocultos, texturas empaquetadas, scripts, rutas y metadatos antes de compartir escenas o exportaciones.
-- Para modelos de terceros, documentá autor, fuente, licencia y cambios. Respetá las condiciones de cada obra. El [Jetpack](modelos/jetpack/README.md) se comparte sin cambios bajo CC BY-NC-ND 4.0. Mantené sus adaptaciones fuera del repositorio público.
+- Use English throughout the project, including documentation, artwork, directory names, code, CLI messages, commits, and workflows.
+- At the start of a task and before committing, pushing, or publishing, remind the user that this repository is public. List the files you intend to share.
+- Keep the public warning visible here, in the README, and in both Git hooks.
+- Review `git status --short`, staged files, and outgoing commits. Stage explicit paths. Exclude credentials, emails, private data, personal paths, and local MCP settings.
+- Preserve originals when using Blender or Blender MCP. Work in `local/`. Check hidden objects, packed textures, scripts, paths, and metadata before sharing scenes or exports.
+- Record the creator, source, license, and changes for each third-party asset. The [Jetpack](assets/models/third-party/jetpack/README.md) is shared unchanged under CC BY-NC-ND 4.0. Keep adaptations out of this public repository.

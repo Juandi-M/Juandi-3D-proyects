@@ -1,17 +1,17 @@
-# Trabajo privado y copias de Blender
+# Local work and Blender backups
 /local/
 *.blend[0-9]*
 *.blend@
 .DS_Store
 
-# Configuración y mensajes locales
+# Personal settings and email
 .env
 .env.*
 .mcp.json
 *.eml
 *.mbox
 
-# Entornos de desarrollo por usuario
+# Per-user development environments
 .venv/
 __pycache__/
 *.py[cod]
