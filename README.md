@@ -2,7 +2,7 @@
 
 # Juan Projects · 3D Workshop
 
-**[Get started →](GETTING_STARTED.md)　 ·　 [Download Jetpack ↓](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/third-party/jetpack/Jetpack.STL)　 ·　 [Full project tree](#tree)　 ·　 [Startup checks](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml)**
+**[Get started →](GETTING_STARTED.md)　 ·　 [Download Jetpack ↓](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/third-party/jetpack/Jetpack.STL)　 ·　 [MCP & rendering](#mcp)　 ·　 [Full project tree](#tree)　 ·　 [Startup checks](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml)**
 
 > [!WARNING]
 > **This repository is public.** Anyone can download published files and browse the history. Keep experiments in `local/` and credentials outside the workshop.
@@ -21,7 +21,7 @@ The workshop gives each design a home for its editable scene and finished files.
 
 **Ready today** · The [original Jetpack](assets/models/third-party/jetpack/README.md), a personal working copy and startup checks on Windows, macOS and Linux.
 
-**Planned** · Reusable materials, studio scenes, Blender MCP, OpenAI helpers and batch rendering. For now, you can edit and render manually in Blender.
+**Planned** · Reusable materials, studio scenes, [AI-assisted editing and rendering](#mcp), OpenAI helpers and batch rendering. For now, you can edit and render manually in Blender.
 
 ## 02 · Get a head start
 
@@ -45,6 +45,27 @@ The workshop gives each design a home for its editable scene and finished files.
 
 > [!TIP]
 > **Try the handoff yourself.** Copy the project to a second location. Close Blender and open the copy with the original folder temporarily unavailable. A missing texture tells you which file still needs to travel with the scene.
+
+<a id="mcp"></a>
+
+### MCP & rendering · Which tool should I use?
+
+**Start with Blender.** You can model, color and render a piece there. If you want Codex to help, the Model Context Protocol (MCP) gives it a way to call tools and inspect the results.
+
+| I want to… | Choose | Example with the desk lamp |
+| --- | --- | --- |
+| 🛠️ Edit an open scene | [Blender Lab MCP](https://www.blender.org/lab/mcp-server/) | Ask Codex to give the shade a brushed metal finish and move the light to the left. |
+| 👀 Check a design quickly | [Google Three-Live MCP](https://github.com/google/three-live) | Export a GLB, then ask for four views in one image to check the shade from several angles. |
+| 💡 Study light and reflections | [Mitsuba 3](https://mitsuba-renderer.org/) | Render the same lamp under soft and hard lighting to compare reflections and shadows. |
+
+#### What is Mitsuba 3?
+
+Mitsuba 3 is a **rendering engine**. It simulates how light bounces around a scene to produce an image. Codex can use its [Python interface](https://mitsuba.readthedocs.io/en/stable/src/quickstart/mitsuba_quickstart.html) to set up the model, materials, lights and camera. This route needs no MCP server. If your scene already looks right in Blender, you can finish it there with Cycles.
+
+**What we tested** · Three-Live returned a four-view PNG through MCP, and Mitsuba rendered a separate studio scene on Apple Silicon using [Metal](https://github.com/mitsuba-renderer/mitsuba3/releases/tag/v3.9.0). These were local trials. The workshop starter installs none of these tools. Blender Lab MCP is still planned.
+
+> [!WARNING]
+> **Before connecting Blender to an assistant**, read [Blender Lab’s safety guidance](https://www.blender.org/lab/mcp-server/). Its add-on can run generated Python with access to your files. Use an isolated environment without sensitive data. The workshop’s `local/` folder only excludes files from Git.
 
 ## 03 · Find your way around
 
@@ -142,7 +163,9 @@ Juandi-3D-proyects/
 │       └── slicing/
 │
 ├── integrations/                      External connections
-│   ├── blender-mcp/
+│   ├── blender-mcp/                   Edit a live Blender scene
+│   ├── three-live-mcp/                Preview a GLB from several angles
+│   ├── mitsuba/                       Render a scene with Python
 │   ├── openai/
 │   └── slicers/
 │
@@ -258,12 +281,16 @@ flowchart TD
     A[Import a copy] --> B[Check size and geometry]
     B --> C[Set up the Blender scene]
     D[Materials, textures and lights] --> C
-    E[Optional OpenAI and Blender MCP assistance] --> C
-    C --> F[Render]
+    E[Codex via Blender Lab MCP] --> C
+    C --> F[Render with Cycles or EEVEE]
+    B --> L[Set up a Mitsuba scene in Python]
+    L --> M[Studio image]
     C --> G[Export for a viewer]
     B --> H[Prepare for printing]
     F --> I[Image or animation]
     G --> J[GLB or OBJ]
+    G --> N[Preview a GLB with Three-Live MCP]
+    N --> O[Four-view image]
     H --> K[STL or 3MF]
 ```
 
@@ -290,9 +317,11 @@ factory print lamp --scale 2
 | --- | --- |
 | Organize tools and commands | Python, uv and Typer |
 | Inspect and transform geometry | Trimesh, NumPy and Open3D |
-| Control scenes | Blender, bpy and Blender MCP |
+| Control scenes | Blender, bpy and Blender Lab MCP |
+| Preview exported models | Google Three-Live MCP |
 | Assist with images and analysis | OpenAI SDK |
-| Produce images and animation | Cycles, EEVEE and FFmpeg |
+| Render still images | Cycles, EEVEE and Mitsuba 3 |
+| Produce animation | Cycles, EEVEE and FFmpeg |
 
 Startup uses only the Python standard library. We’ll evaluate the other tools as each feature takes shape.
 

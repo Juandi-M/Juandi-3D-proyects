@@ -11,6 +11,7 @@
 | --- | --- | --- |
 | View the Jetpack | A 3D viewer or slicer | [Download just the STL](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/third-party/jetpack/Jetpack.STL) |
 | Edit a copy | Blender and a working file | [Prepare my folder](#setup) |
+| Explore AI-assisted editing and rendering | A goal for the scene or image | [Compare Blender Lab MCP, Google Three-Live MCP and Mitsuba 3](README.md#mcp) |
 | Contribute a design | My own checkout and permission to share the assets | [Work with others](#team) |
 
 You can begin without a GitHub account, OpenAI key or Blender MCP connection. If you downloaded only the STL, duplicate it before experimenting and [skip to step 3](#open).
