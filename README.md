@@ -2,10 +2,20 @@
 
 # Juan Projects · 3D Workshop
 
-**[Get started →](GETTING_STARTED.md)　 ·　 [Download Jetpack ↓](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/third-party/jetpack/Jetpack.STL)　 ·　 [MCP & rendering](#mcp)　 ·　 [Full project tree](#tree)　 ·　 [Startup checks](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml)**
+**[Get started →](GETTING_STARTED.md)　 ·　 [Print Z-6 ↓](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.3mf)　 ·　 [MCP & rendering](#mcp)　 ·　 [Full project tree](#tree)　 ·　 [Startup checks](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml)**
 
 > [!WARNING]
 > **This repository is public.** Anyone can download published files and browse the history. Keep experiments in `local/` and credentials outside the workshop.
+
+## Print the Z-6
+
+[**Download Easy 3MF**](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.3mf) · [Easy STL](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.stl) · [Detailed files and print settings](assets/models/z6/README.md) · [Blender studio](assets/models/z6/Z6-Pair.blend)
+
+![Olive and weathered Z-6 jetpacks](assets/models/z6/Z6-Pair.png)
+
+On Windows, macOS or Linux, open one print file in a slicer that supports your printer. Choose your printer and filament, keep the flat back down and confirm the long side is 120 mm. Start with the Easy version. Both finishes share the same geometry.
+
+**No custom setup is needed to print.** A slicer is enough. To edit the scene, install Blender and open the bundled studio. Python, MCP, API keys and the original workstation are optional. For offline use, [download the repository ZIP](https://github.com/Juandi-M/Juandi-3D-proyects/archive/refs/heads/main.zip), extract it and open `assets/models/z6/`.
 
 ## 01 · The idea
 
@@ -94,6 +104,15 @@ Juandi-3D-proyects/
 │
 ├── assets/                          ✓ Shared library
 │   ├── models/                      ✓ 3D models
+│   │   ├── z6/                      ✓ Ready to print
+│   │   │   ├── README.md            ✓ Print guide
+│   │   │   ├── Z6-Easy.3mf          ✓ Flat relief
+│   │   │   ├── Z6-Easy.stl
+│   │   │   ├── Z6-Print.3mf         ✓ Detailed display model
+│   │   │   ├── Z6-Print.stl
+│   │   │   ├── Z6-Print-Comparison.png
+│   │   │   ├── Z6-Pair.blend        ✓ Both finishes
+│   │   │   └── Z6-Pair.png
 │   │   ├── original/                  Our own designs
 │   │   └── third-party/             ✓ Other creators’ work
 │   │       └── jetpack/             ✓ Sample model
@@ -197,8 +216,10 @@ Juandi-3D-proyects/
 │   └── thumbnails/
 │
 ├── cli/                             ✓ Workshop commands
+│   ├── render_pair.py               ✓ Compare finishes
 │   └── start.py                     ✓ Prepare your working copy
 ├── tests/                           ✓ Startup checks
+│   ├── test_z6.py                   ✓ Validate shared models
 │   └── test_start.py                ✓ Test the first and next runs
 ├── docs/                            ✓ Documentation
 │   ├── media/                       ✓ Workshop banner
@@ -336,7 +357,7 @@ The [startup workflow](.github/workflows/checks.yml) prepares a fresh copy on Li
 - Simulates a local edit and runs setup again to check that it survives.
 - Checks that the personal workspace and selected settings stay out of the public files.
 
-These tests cover startup. They do not run Blender, call OpenAI or publish scenes. [View the latest runs](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml).
+The tests also check the published Z-6 files and mesh connectivity. They do not run Blender, call OpenAI or publish scenes. [View the latest runs](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml).
 
 </details>
 
