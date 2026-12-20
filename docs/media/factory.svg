@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">3D Rendering Factory</title>
+  <desc id="desc">Taller de Juan Projects. Tres piezas hexagonales en vista isométrica representan el proceso de modelar, dar acabado y compartir.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".4">
+      <stop stop-color="#101626"/><stop offset="1" stop-color="#122c3a"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".15" y1="0" x2=".8" y2=".9">
+      <stop stop-color="#c6fff1"/><stop offset="1" stop-color="#47e5c2"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#d6e9fa"/><stop offset="1" stop-color="#7c9cbc"/>
+    </linearGradient>
+    <pattern id="grid" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 22 44 0 88 22 44 44Z" fill="none" stroke="#99dbff" stroke-opacity=".14"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset=".4" stop-color="white" stop-opacity="0"/><stop offset=".8" stop-color="white"/>
+    </linearGradient>
+    <mask id="mask"><rect width="1200" height="320" fill="url(#fade)"/></mask>
+    <path id="plate" fill-rule="evenodd" d="M-142 0 -71 -51H71L142 0 71 51H-71Z M-65 0 -32 -23H32L65 0 32 23H-32Z"/>
+    <g id="walls">
+      <path fill="currentColor" d="M-142 0 -71 51H71L142 0V18L71 69H-71L-142 18Z"/>
+      <path fill="#0a1832" opacity=".38" d="M71 51 142 0V18L71 69Z"/>
+      <path fill="#fff" opacity=".14" d="M-142 0 -71 51V69L-142 18Z"/>
+      <path fill="currentColor" d="M-65 0 -32 -23H32L65 0 53 9 32 -6H-32L-53 9Z"/>
+    </g>
+  </defs>
+  <rect width="1200" height="320" fill="url(#bg)" rx="20"/>
+  <rect width="1200" height="320" fill="url(#grid)" mask="url(#mask)" rx="20"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#7df3d5">
+      <path d="M56 56 72 48 88 56 72 64Z M56 63 72 71 88 63V68L72 76 56 68Z"/>
+      <text x="104" y="69" font-size="18" font-weight="bold" letter-spacing="4">JUAN PROJECTS</text>
+    </g>
+    <text x="52" y="154" fill="#f6faff" font-weight="bold" font-size="62" letter-spacing="-2">3D Rendering Factory</text>
+    <text x="56" y="205" fill="#c1d2e8" font-size="26">Del modelo a la imagen o a la pieza impresa.</text>
+    <g font-size="16" font-weight="bold" letter-spacing="2.4" fill="#8bf5d4">
+      <text x="56" y="270">MODELAR</text><text x="216" y="270">RENDERIZAR</text><text x="414" y="270">IMPRIMIR</text>
+    </g>
+    <path d="M177 264H196 M373 264H392" stroke="#ffac74" stroke-width="3"/>
+  </g>
+  <g transform="translate(934 0)" stroke-linejoin="round">
+    <path d="M-142 84V235 M142 84V235 M-71 135V286 M71 135V286" stroke="#b3dfed" stroke-dasharray="3 5" opacity=".64"/>
+    <g transform="translate(0 227)">
+      <use href="#walls" color="#516c92"/><use href="#plate" fill="url(#rim)" stroke="#e7f4ff"/>
+    </g>
+    <g transform="translate(0 153)">
+      <use href="#walls" color="#d06740"/><use href="#plate" fill="#ffaf74" stroke="#ffdcab"/>
+    </g>
+    <g transform="translate(0 79)">
+      <use href="#walls" color="#169e91"/><use href="#plate" fill="url(#face)" stroke="#ccfff4"/>
+      <path d="M-142 0H-65M65 0H142M-71 -51 -32 -23M71 -51 32 -23M-71 51 -32 23M71 51 32 23" stroke="#187c78" opacity=".38"/>
+    </g>
+    <path d="M167 79H197M167 227H197M187 79V227M181 85 193 73M181 233 193 221" stroke="#91ced4" stroke-width="1.5" fill="none"/>
+  </g>
+</svg>

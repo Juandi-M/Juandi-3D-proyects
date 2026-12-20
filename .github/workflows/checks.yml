@@ -1,0 +1,39 @@
+name: Arranque 3D
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  startup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comprobar el arranque y la conservación de las ediciones
+        run: |
+          python_cmd=python3
+          if [[ "$RUNNER_OS" == "Windows" ]]; then python_cmd=python; fi
+          "$python_cmd" -B -m unittest discover -s tests -v
+          "$python_cmd" cli/start.py
+          cmp modelos/jetpack/Jetpack.STL local/experiments/Jetpack.STL
+      - name: Verificar exclusiones del espacio personal
+        run: |
+          for file in local/experiments/Jetpack.STL local/renders/test.png .env .mcp.json; do
+            git check-ignore -q -- "$file"
+          done
+          test -z "$(git ls-files -- local/ .env .mcp.json)"
+          test -z "$(git status --porcelain)"

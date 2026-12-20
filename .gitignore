@@ -10,3 +10,11 @@
 .mcp.json
 *.eml
 *.mbox
+
+# Entornos de desarrollo por usuario
+.venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+Thumbs.db
