@@ -1,0 +1,3 @@
+#!/bin/sh
+echo '⚠️  REPOSITORIO PÚBLICO. Estos archivos quedarán visibles al subir el commit a GitHub.' >&2
+git diff --cached --name-status >&2

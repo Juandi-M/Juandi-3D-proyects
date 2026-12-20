@@ -1,0 +1,12 @@
+# Trabajo privado y copias de Blender
+/local/
+*.blend[0-9]*
+*.blend@
+.DS_Store
+
+# Configuración y mensajes locales
+.env
+.env.*
+.mcp.json
+*.eml
+*.mbox
