@@ -3,6 +3,10 @@
 > [!WARNING]
 > This folder is public. Save personal projects and printer profiles outside it.
 
+For the smaller, detachable version, see the [V2 split collar, four mounts and studio](split-v2/README.md).
+
+For the smaller, detachable version, see the [V2 split collar, four mounts and studio](split-v2/README.md).
+
 **Start with [Z6-Easy.3mf](Z6-Easy.3mf).** Open it as geometry in your slicer and choose your own printer and filament. Both finishes use the same shape. Print twice if you want to paint both.
 
 ![The easy relief is on the left. The detailed display model is on the right.](Z6-Print-Comparison.png)

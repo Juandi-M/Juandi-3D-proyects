@@ -7,7 +7,23 @@
 > [!WARNING]
 > **This repository is public.** Anyone can download published files and browse the history. Keep experiments in `local/` and credentials outside the workshop.
 
-## Print the Z-6
+## Z-6 V2 · Split collar for a plush display
+
+[**Print the fit tests**](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Fit-V2.zip) · [Full print kit](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Split-V2.zip) · [Blender studio](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Studio-Ready.blend) · [Assembly and renders](assets/models/z6/split-v2/README.md)
+
+The V2 body measures 76.2 × 63.5 mm without the removable top. The collar joins from both sides and attaches at four points. Check fit before printing the full kit. This prototype has been checked digitally and still needs a physical test.
+
+![Z-6 V2 assembly](assets/models/z6/split-v2/Assembly.png)
+
+## Z-6 V2 · Split collar for a plush display
+
+[**Print the fit tests**](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Fit-V2.zip) · [Full print kit](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Split-V2.zip) · [Blender studio](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Studio-Ready.blend) · [Assembly and renders](assets/models/z6/split-v2/README.md)
+
+The V2 body measures 76.2 × 63.5 mm without the removable top. The collar joins from both sides and attaches at four points. Check fit before printing the full kit. This prototype has been checked digitally and still needs a physical test.
+
+![Z-6 V2 assembly](assets/models/z6/split-v2/Assembly.png)
+
+## Print the Z-6 · 120 mm display versions · 120 mm display versions
 
 [**Download Easy 3MF**](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.3mf) · [Easy STL](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.stl) · [Detailed files and print settings](assets/models/z6/README.md) · [Blender studio](assets/models/z6/Z6-Pair.blend)
 
@@ -105,6 +121,8 @@ Juandi-3D-proyects/
 ├── assets/                          ✓ Shared library
 │   ├── models/                      ✓ 3D models
 │   │   ├── z6/                      ✓ Ready to print
+│   │   │   ├── split-v2/            ✓ Studio, renders, fit tests and print kit
+│   │   │   ├── split-v2/            ✓ Studio, renders, fit tests and print kit
 │   │   │   ├── README.md            ✓ Print guide
 │   │   │   ├── Z6-Easy.3mf          ✓ Flat relief
 │   │   │   ├── Z6-Easy.stl

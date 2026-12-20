@@ -29,7 +29,39 @@ class JetpackTest(unittest.TestCase):
             with self.subTest(model=stem):
                 self.check_mesh(stem)
 
-    def check_mesh(self, stem):
+    def test_split_meshes(self):
+        for stem, length in {
+            "Z6-Body": 63.50, "Z6-Left": 82.70, "Z6-Right": 82.70,
+            "Z6-Top": 12.452, "Z6-Pin": 4.0, "Gauge-Left": 82.70,
+            "Gauge-Right": 82.70, "Test-Left": 8.687, "Test-Right": 8.687,
+            "Test-Clip": 22.70, "Test-Stud": 19.00,
+        }.items():
+            with self.subTest(model=stem):
+                self.check_mesh("split-v2/" + stem, length)
+
+    def test_split_handoff(self):
+        folder = ASSETS / "split-v2"
+        scene = (folder / "Z6-Studio-Ready.blend").read_bytes()
+        self.assertTrue(scene.startswith(b"BLENDER"))
+        for marker in (b"01-Mounts", b"02-Collar", b"03-Assembly", b"04-Exterior"):
+            self.assertTrue(marker in scene, marker)
+        for marker in (b"/Users/", b"/home/", b"Jetpack.STL", b"USW-source.png"):
+            self.assertFalse(marker in scene, marker)
+        renders = folder / "renders"
+        for path in (folder / "Assembly.png", renders / "Z6-Olive-OpenAI.png",
+                     renders / "Z6-Olive-Studio.png", *renders.glob("[0-9][0-9]-*-Studio.png")):
+            self.assertTrue(path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertFalse(b"tEXtFile" in path.read_bytes())
+        for name, source, count in (("Z6-Fit-V2", folder, 13),
+                                    ("Z6-Split-V2", folder, 24),
+                                    ("Z6-Studio-Views", renders, 4)):
+            with ZipFile(folder / (name + ".zip")) as archive:
+                self.assertEqual(len(set(archive.namelist())), count)
+                for item in archive.namelist():
+                    self.assertEqual(Path(item).name, item)
+                    self.assertTrue(archive.read(item) == (source / item).read_bytes(), item)
+
+    def check_mesh(self, stem, length=120):
         data = (ASSETS / (stem + ".stl")).read_bytes()
         count = struct.unpack_from("<I", data, 80)[0]
         self.assertEqual(len(data), 84 + 50 * count)
@@ -54,7 +86,7 @@ class JetpackTest(unittest.TestCase):
         self.assertEqual(len(seen), len(neighbors))
         self.assertTrue(all(math.isfinite(x) for v in seen for x in v))
         self.assertAlmostEqual(min(p[2] for p in seen), 0, places=4)
-        self.assertAlmostEqual(max(p[1] for p in seen) - min(p[1] for p in seen), 120, places=3)
+        self.assertAlmostEqual(max(p[1] for p in seen) - min(p[1] for p in seen), length, places=3)
 
         with ZipFile(ASSETS / (stem + ".3mf")) as archive:
             root = ElementTree.fromstring(archive.read("3D/3dmodel.model"))
