@@ -18,3 +18,15 @@ __pycache__/
 .vscode/
 .idea/
 Thumbs.db
+
+# Generated run records and scratch files outside local/
+*.log
+*.pid
+*.tmp
+*.swp
+*~
+.cache/
+.pytest_cache/
+.ruff_cache/
+.blendcache_*/
+blendcache_*/

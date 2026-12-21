@@ -80,16 +80,18 @@ Each contributor gets their own folder, even on a shared computer. Use separate 
 lamp/
 ├── README.md             Creator, permissions, size and Blender version
 ├── blender/
-│   └── lamp.blend        Editable scene
+│   └── Lamp-Studio.blend        Editable scene
 ├── textures/
 │   └── aluminum.png      Image used by the scene
 └── exports/
-    └── lamp.glb          Portable preview
+    └── Lamp-Preview.glb          Portable preview
 ```
 
 Save the scene first. In Blender, choose **File → External Data → Make All Paths Relative**. The texture in this example would be `//../textures/aluminum.png` relative to the scene. Test the delivery from another location with the original files unavailable. Match file names exactly, including capitalization, across computers.
 
 ### What to share and what stays local
+
+Follow the [file naming and cleanup guide](README.md#naming) when preparing a model folder. Keep the part name identical across print formats.
 
 | Share after review | Leave out of the delivery |
 | --- | --- |

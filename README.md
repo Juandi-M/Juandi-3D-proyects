@@ -2,7 +2,7 @@
 
 # Juan Projects · 3D Workshop
 
-**[Get started →](GETTING_STARTED.md)　 ·　 [Print Z-6 ↓](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.3mf)　 ·　 [MCP & rendering](#mcp)　 ·　 [Full project tree](#tree)　 ·　 [Startup checks](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml)**
+**[Get started →](GETTING_STARTED.md)　 ·　 [Print Z-6 ↓](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.3mf)　 ·　 [MCP & rendering](#mcp)　 ·　 [File names](#naming)　 ·　 [Full project tree](#tree)　 ·　 [Startup checks](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml)**
 
 > [!WARNING]
 > **This repository is public.** Anyone can download published files and browse the history. Keep experiments in `local/` and credentials outside the workshop.
@@ -15,15 +15,7 @@ The V2 body measures 76.2 × 63.5 mm without the removable top. The collar joins
 
 ![Z-6 V2 assembly](assets/models/z6/split-v2/Assembly.png)
 
-## Z-6 V2 · Split collar for a plush display
-
-[**Print the fit tests**](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Fit-V2.zip) · [Full print kit](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Split-V2.zip) · [Blender studio](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/split-v2/Z6-Studio-Ready.blend) · [Assembly and renders](assets/models/z6/split-v2/README.md)
-
-The V2 body measures 76.2 × 63.5 mm without the removable top. The collar joins from both sides and attaches at four points. Check fit before printing the full kit. This prototype has been checked digitally and still needs a physical test.
-
-![Z-6 V2 assembly](assets/models/z6/split-v2/Assembly.png)
-
-## Print the Z-6 · 120 mm display versions · 120 mm display versions
+## Print the Z-6 · 120 mm display versions
 
 [**Download Easy 3MF**](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.3mf) · [Easy STL](https://raw.githubusercontent.com/Juandi-M/Juandi-3D-proyects/main/assets/models/z6/Z6-Easy.stl) · [Detailed files and print settings](assets/models/z6/README.md) · [Blender studio](assets/models/z6/Z6-Pair.blend)
 
@@ -45,9 +37,9 @@ Imagine designing a desk lamp. You want to see it in brushed aluminum, print a t
 
 The workshop gives each design a home for its editable scene and finished files. A shared library will let you use the same aluminum finish, lights or camera setup on your next project.
 
-**Ready today** · The [original Jetpack](assets/models/third-party/jetpack/README.md), a personal working copy and startup checks on Windows, macOS and Linux.
+**Ready today** · [Z-6 models and renders](assets/models/z6/README.md), the [original sample](assets/models/third-party/jetpack/README.md), a Blender comparison script and cross-platform checks.
 
-**Planned** · Reusable materials, studio scenes, [AI-assisted editing and rendering](#mcp), OpenAI helpers and batch rendering. For now, you can edit and render manually in Blender.
+**Planned** · Reusable material libraries, OpenAI helpers and batch rendering.
 
 ## 02 · Get a head start
 
@@ -99,13 +91,43 @@ Mitsuba 3 is a **rendering engine**. It simulates how light bounces around a sce
 
 | I want to… | Look in… | What belongs there |
 | --- | --- | --- |
+| 🧩 Print or edit the split collar | [Z-6 V2](assets/models/z6/split-v2/README.md) | Parts, gauges, fit tests, studio, downloads and renders |
 | 📦 Open the sample | [`assets/models/third-party/jetpack/`](assets/models/third-party/jetpack/) | The original STL and credits |
 | ✏️ Experiment | `local/` | Your personal copy, drafts and test renders |
 | 🧱 Reuse a resource | `assets/` | Models, materials, textures and environments |
 | 🛠️ Work on a design | `projects/` | Editable scenes and exports |
 | 💡 Start from a saved setup | `templates/` and `presets/` | Starter scenes, lighting and cameras |
 | ⚙️ Automate a task | `helpers/`, `integrations/` and `pipelines/` | Tools, connections and repeatable steps |
-| 🖼️ Browse finished work | `gallery/` | Selected images and animations |
+| 🖼️ Browse finished work | [V2 renders](assets/models/z6/split-v2/renders/) | Numbered shots and comparison grids |
+
+<a id="naming"></a>
+
+### Name it once, find it again
+
+Use English names. Give each shared design a folder under `assets/models/`. Use lowercase words separated by hyphens for folders. A separate version folder such as `split-v2/` keeps incompatible parts together. Keep an existing download path stable when improving its contents.
+
+| What you are saving | Pattern | Example |
+| --- | --- | --- |
+| Production part | Model code and part name | `Z6-Body.stl` and `Z6-Body.3mf` |
+| Fit gauge or test piece | Purpose and part name | `Gauge-Left.stl`, `Test-Clip.3mf` |
+| Editable studio | Model code and description | `Z6-Studio-Ready.blend` |
+| Assembly overview | One per kit | `Assembly.png` |
+| Individual view | Two-digit order, view and source in `renders/` | `01-Mounts-Studio.png` |
+| Comparison grid | Model code, finish and source | `Z6-Olive-OpenAI.png` |
+| Download | Model code and contents, with the kit version when applicable | `Z6-Split-V2.zip` |
+
+Match the exact spelling of paired STL and 3MF files. Use a short model code such as `Z6` or `Lamp`, with capitalized words separated by hyphens. Keep dates, personal names and labels like `final-final` out of published filenames. Preserve third-party filenames and credits. For Python tools, use lowercase words separated by underscores, such as `render_pair.py`.
+
+### Keep your working folder tidy
+
+| Folder | What goes here | What to keep |
+| --- | --- | --- |
+| `local/experiments/<model>/` | Editable scene, source data and build scripts | Keep the current project and its dependencies |
+| `local/prints/<model>/` | Slicer trials and fit checks | Keep the parts that fit together |
+| `local/renders/<model>/` | Proofs and renders | Keep selected images and any source frames you still need |
+| `local/temp/` and `local/cache/` | Run logs, scratch files and caches | Remove only known, reproducible files after the job closes |
+
+The [ignore list](.gitignore) excludes the entire root `local/` folder. It also catches stray logs, process IDs, temporary files and Blender backups. Ignoring a file leaves it on disk. It cannot unpublish a tracked file. Keep your own backup of work you need. Review the [sharing checklist](GETTING_STARTED.md#team) before copying selected files into the public library.
 
 <a id="tree"></a>
 
@@ -121,7 +143,6 @@ Juandi-3D-proyects/
 ├── assets/                          ✓ Shared library
 │   ├── models/                      ✓ 3D models
 │   │   ├── z6/                      ✓ Ready to print
-│   │   │   ├── split-v2/            ✓ Studio, renders, fit tests and print kit
 │   │   │   ├── split-v2/            ✓ Studio, renders, fit tests and print kit
 │   │   │   ├── README.md            ✓ Print guide
 │   │   │   ├── Z6-Easy.3mf          ✓ Flat relief
@@ -237,6 +258,7 @@ Juandi-3D-proyects/
 │   ├── render_pair.py               ✓ Compare finishes
 │   └── start.py                     ✓ Prepare your working copy
 ├── tests/                           ✓ Startup checks
+│   ├── test_layout.py               ✓ Check names, guides and ignore rules
 │   ├── test_z6.py                   ✓ Validate shared models
 │   └── test_start.py                ✓ Test the first and next runs
 ├── docs/                            ✓ Documentation
@@ -250,6 +272,7 @@ Juandi-3D-proyects/
 ├── local/                           ○ Your own workspace
 │   ├── experiments/                 ○ Working copies
 │   │   └── Jetpack.STL             ○ Open this one
+│   ├── prints/                      ○ Created when needed for print trials
 │   ├── private-models/              ○ Personal models
 │   ├── cache/                       ○ Reusable temporary data
 │   ├── temp/                        ○ Intermediate files
@@ -375,7 +398,7 @@ The [startup workflow](.github/workflows/checks.yml) prepares a fresh copy on Li
 - Simulates a local edit and runs setup again to check that it survives.
 - Checks that the personal workspace and selected settings stay out of the public files.
 
-The tests also check the published Z-6 files and mesh connectivity. They do not run Blender, call OpenAI or publish scenes. [View the latest runs](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml).
+The tests also check naming, repeated guide sections, local exclusions, the published Z-6 files and mesh connectivity. They do not run Blender, call OpenAI or publish scenes. [View the latest runs](https://github.com/Juandi-M/Juandi-3D-proyects/actions/workflows/checks.yml).
 
 </details>
 
