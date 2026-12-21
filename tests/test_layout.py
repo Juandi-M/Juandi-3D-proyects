@@ -56,7 +56,7 @@ class WorkshopLayout(unittest.TestCase):
             shutil.copy(ROOT / ".gitignore", folder)
             subprocess.run(["git", "init", "-q"], cwd=folder, check=True)
             result = subprocess.run(
-                ["git", "-c", "core.excludesFile=.gitignore", "check-ignore", "--stdin"],
-                input="\n".join(sorted(private | shared)) + "\n",
-                cwd=folder, text=True, capture_output=True, check=True)
-            self.assertEqual(set(result.stdout.splitlines()), private)
+                ["git", "-c", "core.excludesFile=.gitignore", "check-ignore", "--stdin", "-z"],
+                input=("\0".join(sorted(private | shared)) + "\0").encode(),
+                cwd=folder, capture_output=True, check=True)
+            self.assertEqual(set(result.stdout.decode().rstrip("\0").split("\0")), private)
